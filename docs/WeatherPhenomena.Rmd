@@ -1,0 +1,22 @@
+---
+title: "WeatherPhenomena"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+library(AustinFlagWeather)
+```
+```{r}
+AustinFlagWeather::Flagstaff_Weather %>%
+  ggplot(aes(x=year(DATE), y=PRCP)) + geom_point()
+```
+```{r}
+AustinFlagWeather::Flagstaff_Weather %>%
+  ggplot(aes(x=year(DATE), y=PRCP, color = TMAX)) + geom_point()
+```
+```{r}
+AustinFlagWeather::Flagstaff_Weather %>%
+  ggplot(aes(x=month(DATE), y=SNOW)) + geom_bar(stat = 'identity')
+```
+
